@@ -70,6 +70,9 @@ fn main() {
         Ok(v) => v,
         Err(e) => panic!("Failed to bind to address {:?}. Error: {:?}", &host, e),
     };
+
+    listener.set_nonblocking(true).expect("failed to set nonblocking mode on socket");
+
     println!("Listening on: {}", host);
 
     let net_pixmap = pixmap.clone();
